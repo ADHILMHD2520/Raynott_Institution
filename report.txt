@@ -1,0 +1,55 @@
+MERN PROJECT AUDIT - Raynott International School
+
+STATUS: Project exists but requires setup to run.
+
+ISSUES FOUND:
+1. NODE_MODULES MISSING: Both server and client directories lack node_modules
+2. .env FILE MISSING: No .env configuration file exists
+3. UPLOADS DIRECTORY MISSING: No uploads folder for file serving
+4. NO .env.example FILE: No example environment file provided
+
+SERVER (server/package.json):
+- Dependencies: bcryptjs, cors, dotenv, express, express-validator, jsonwebtoken, mongoose, mullet, nodemailer
+- DevDependencies: jest, nodemon, supertest
+- Scripts: start (node src/app.js), dev (nodemon src/app.js), test (jest)
+- Missing: node_modules installed
+
+CLIENT (client/package.json):
+- Dependencies: @emotion/react, @emotion/styled, @mui/icons-material, @mui/material, axios, react, react-dom, react-router-dom
+- DevDependencies: @vitejs/plugin-react, vite
+- Scripts: dev (vite), build (vite build), preview (vite preview)
+- Missing: node_modules installed
+
+CONFIGURATION ISSUES:
+- .env file is missing — need to create with at minimum: JWT_SECRET, MongoDB URI, PORT
+-uploads directory needs to be created for file uploads
+- No .env.example to guide configuration
+
+COMMANDS TO GET RUNNING:
+
+1. Install server dependencies:
+   cd server && npm install
+
+2. Install client dependencies:
+   cd client && npm install
+
+3. Create .env file in project root (or server/):
+   Create .env with:
+   PORT=5000
+   MONGO_URI=mongodb://localhost:27017/raynott-school
+   JWT_SECRET=your-secret-key
+   NODE_ENV=development
+
+4. Start MongoDB service:
+   - MongoDB must be running on localhost:27017
+   - Or adjust MONGO_URI to your connection string
+
+5. Start the server:
+   cd server && npm run dev
+
+6. Start the client:
+   cd client && npm run dev
+
+7. Open browser to http://localhost:3000
+
+NOTE: The server proxies API calls to http://localhost:5000 (configured in client/vite.config.js).
